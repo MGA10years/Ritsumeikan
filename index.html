@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>1年4組ワクワク遊戯黙示録</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      background: linear-gradient(45deg, #111, #222);
+      color: gold;
+      text-align: center;
+      padding: 50px;
+      font-size: 18px;
+    }
+    h1 {
+      color: red;
+      text-shadow: 2px 2px black;
+      font-size: 42px;
+      margin-bottom: 30px;
+    }
+    .money {
+      font-size: 26px;
+      margin: 20px;
+    }
+    input {
+      width: 70px;
+      text-align: center;
+      font-size: 18px;
+      padding: 5px;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn1 { background: gray; color: white; }
+    .btn2 { background: green; color: white; }
+    .btn3 { background: blue; color: white; }
+    .btn0 { background: red; color: white; }
+    #message {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 32px; }
+      .money { font-size: 22px; }
+      input { width: 60px; font-size: 16px; }
+      button { font-size: 18px; padding: 10px 20px; }
+      #message { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>1年4組ワクワク遊戯黙示録</h1>
+  <div class="money">持ち金: <span id="balance">150</span></div>
+  
+  <label>掛け金（10単位）:</label>
+  <input type="number" id="bet" value="10" min="10" step="10">
+  <br><br>
+  <label>パスワード:</label>
+  <input type="password" id="password">
+  <button onclick="checkPassword()">OK</button>
+
+  <div>
+    <button class="btn1" onclick="play(1)" disabled id="btn1">1倍</button>
+    <button class="btn2" onclick="play(2)" disabled id="btn2">2倍</button>
+    <button class="btn3" onclick="play(3)" disabled id="btn3">3倍</button>
+    <button class="btn0" onclick="play(0)" disabled id="btn0">没収</button>
+  </div>
+  
+  <div id="message"></div>
+
+  <script>
+    let balance = 150;
+
+    function checkPassword() {
+      const pw = document.getElementById("password").value;
+      if (pw === "14") {
+        document.getElementById("message").innerText = "パスワード認証成功！ボタンを押してください。";
+        unlockButtons();
+      } else {
+        document.getElementById("message").innerText = "パスワードが違います！";
+      }
+    }
+
+    function unlockButtons() {
+      document.getElementById("btn1").disabled = false;
+      document.getElementById("btn2").disabled = false;
+      document.getElementById("btn3").disabled = false;
+      document.getElementById("btn0").disabled = false;
+    }
+
+    function lockButtons() {
+      document.getElementById("btn1").disabled = true;
+      document.getElementById("btn2").disabled = true;
+      document.getElementById("btn3").disabled = true;
+      document.getElementById("btn0").disabled = true;
+    }
+
+    function play(multiplier) {
+      let bet = parseInt(document.getElementById("bet").value);
+
+      if (bet > balance) {
+        document.getElementById("message").innerText = "掛け金が持ち金より多いです！";
+        return;
+      }
+      if (bet % 10 !== 0) {
+        document.getElementById("message").innerText = "掛け金は10の倍数にしてください！";
+        return;
+      }
+
+      if (multiplier === 0) {
+        balance -= bet;
+        document.getElementById("message").innerText = `没収！ -${bet}`;
+      } else {
+        let win = bet * multiplier;
+        balance += (win - bet);
+        document.getElementById("message").innerText = `${multiplier}倍！ +${win - bet}`;
+      }
+
+      document.getElementById("balance").innerText = balance;
+
+      // 1回押したらすぐボタンを無効化
+      lockButtons();
+    }
+  </script>
+</body>
+</html>
